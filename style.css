@@ -1,46 +1,41 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-    /* ===================== COLORS ====================== */
-    --primary: #00FFFF;        /* Neon cyan — replaces old --accent-color / --neon-color */
-    --secondary: #3B82F6;      /* Tech blue — replaces old card-button blues */
-    --accent: #8B5CF6;         /* AI / creative purple — replaces old purple hover glows */
-    --bg-dark: #050816;        /* Main background — replaces old --bg-color (#000) */
+
+    --primary: #00FFFF;
+    --secondary: #3B82F6;
+    --accent: #8B5CF6;
+    --bg-dark: #050816;
     --bg-gradient: linear-gradient(135deg, #050816, #0B1635, #062A35);
-    --bg-card: rgba(15, 23, 42, 0.75);   /* replaces old #141c1b card backgrounds */
-    --bg-surface: #111827;     /* replaces old #121212 / #222 surfaces */
+    --bg-card: rgba(15, 23, 42, 0.75);
+   
+    --bg-surface: #111827;
+    --text-primary: #F8FAFC;
+   
+    --text-secondary: #CBD5E1;
+    
+    --text-muted: #94A3B8;
 
-    /* ===================== TEXT ====================== */
-    --text-primary: #F8FAFC;   /* replaces old --text-color (#fff) */
-    --text-secondary: #CBD5E1; /* replaces old #fcfbfb / #fefdfd */
-    --text-muted: #94A3B8;     /* replaces old #555 */
+    --border: rgba(0, 255, 255, 0.25);
+    --glow: 0 0 20px rgba(0, 255, 255, 0.5);
+    --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.45);
 
-    /* ===================== BORDER + EFFECTS ====================== */
-    --border: rgba(0,255,255,0.25);
-    --glow: 0 0 20px rgba(0,255,255,0.5);
-    --shadow-card: 0 20px 40px rgba(0,0,0,0.45);
-
-    /* ===================== FONTS ====================== */
     --font-heading: "Poppins", sans-serif;
     --font-body: "Inter", sans-serif;
     --font-code: "JetBrains Mono", monospace;
 
-    /* ===================== SPACING ====================== */
     --space-xs: 0.5rem;
     --space-sm: 1rem;
     --space-md: 2rem;
     --space-lg: 4rem;
     --space-xl: 6rem;
 
-    /* ===================== FONT SIZE ====================== */
     --text-sm: 0.875rem;
     --text-base: 1rem;
     --text-h3: 1.25rem;
     --text-h2: 2rem;
     --text-h1: 3rem;
     --text-hero: 4.5rem;
-
-    /* ===================== BORDER RADIUS ====================== */
     --radius-sm: 12px;
     --radius-md: 20px;
     --radius-lg: 30px;
@@ -77,7 +72,7 @@ section {
     left: 0;
     width: 100%;
     z-index: 100;
-    background-color: rgba(5, 8, 22, 0.6);
+    background-color: var(--bg-surface);
     padding: var(--space-sm) 9%;
     display: flex;
     justify-content: space-between;
@@ -111,14 +106,12 @@ section {
 .header .navbar a.active {
     color: var(--primary);
 }
-
 .menu-icon {
     font-size: var(--text-h2);
     color: var(--text-primary);
     cursor: pointer;
     display: none;
 }
-
 .home {
     display: flex;
     justify-content: space-evenly;
@@ -127,13 +120,15 @@ section {
     max-width: 2000px;
     margin: 0 auto;
 }
-
 .home-content {
-    max-width: 500px;
     flex-shrink: 0;
     padding-left: 2px;
     font-size: var(--text-h3);
     font-family: var(--font-body);
+    max-width:600px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
 }
 
 .home-content h2.greeting {
@@ -147,7 +142,6 @@ section {
     justify-content: flex-end;
     flex-grow: 0;
 }
-
 .main-name {
     font-family: var(--font-heading);
     font-size: var(--text-hero);
@@ -156,6 +150,30 @@ section {
     font-weight: 700;
     color: var(--primary);
 }
+
+.menu-icon{
+
+    display:none;
+
+    font-size:40px;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+@media(max-width:768px){
+    .header{
+        padding:20px 8%;
+    }
+    .navbar{
+        display:none;
+    }
+    .menu-icon{
+        display:block;
+    }
+}
+
 
 .wrapper {
     display: inline-flex;
@@ -184,18 +202,38 @@ section {
 }
 
 .Dynamic-txt li {
-    color: var(--primary);
     font-family: var(--font-heading);
     font-size: var(--text-h1);
-    font-weight: 700;
-}
+    color: var(--primary);
+    position: relative;
+    height: 60px;
 
+}
 @keyframes text-slide {
-    0%, 20% { top: 0; }
-    25%, 45% { top: -60px; }
-    50%, 70% { top: -120px; }
-    75%, 95% { top: -180px; }
-    100% { top: -240px; }
+
+    0%,
+    20% {
+        top: 0;
+    }
+
+    25%,
+    45% {
+        top: -60px;
+    }
+
+    50%,
+    70% {
+        top: -120px;
+    }
+
+    75%,
+    95% {
+        top: -180px;
+    }
+
+    100% {
+        top: -240px;
+    }
 }
 
 .home-img img {
@@ -204,7 +242,7 @@ section {
     object-fit: cover;
     border-radius: 50%;
     border: 10px solid var(--primary);
-    box-shadow: var(--glow), 0 0 40px rgba(0,255,255,0.3);
+    box-shadow: var(--glow), 0 0 40px rgba(0, 255, 255, 0.3);
     transition: all 0.5s ease;
 }
 
@@ -312,7 +350,7 @@ section {
 .profile-card {
     background-color: var(--bg-card);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card), 0 0 20px rgba(0,255,255,0.15);
+    box-shadow: var(--shadow-card), 0 0 20px rgba(0, 255, 255, 0.15);
     border: 1px solid var(--border);
     width: 350px;
     display: flex;
@@ -399,7 +437,7 @@ section {
     width: 100%;
     transform: translateY(100%);
     padding: var(--space-md);
-    background: linear-gradient(to top, rgba(5,8,22,0.95) 0%, rgba(5,8,22,0.4) 60%, transparent 100%);
+    background: linear-gradient(to top, rgba(5, 8, 22, 0.95) 0%, rgba(5, 8, 22, 0.4) 60%, transparent 100%);
     color: var(--text-primary);
     text-align: left;
     transition: transform 0.4s ease-in-out;
@@ -426,7 +464,7 @@ section {
 }
 
 .card-1 {
-    background: url('https://bairesdev.mo.cloudinary.net/blog/2023/09/How-Many-Web-Developers-in-the-World-1.jpg?tx=w_1920,q_auto') center/cover no-repeat;
+    background: url('https://github.com/Fuad-Sabseb/E-commerse/blob/main/Gemini_Generated_Image_4wd3nh4wd3nh4wd3.png?raw=true') center/cover no-repeat;
 }
 
 .card-2 {
@@ -434,11 +472,11 @@ section {
 }
 
 .card-3 {
-    background: url('https://dl-file.cyberlink.com/web/content/b89/l_top_1200X800_free_video.webp') center/cover no-repeat;
+    background: url('https://backendless.com/wp-content/uploads/2022/01/API-Integrations-What-they-are-and-how-to-use-them.png') center/cover no-repeat;
 }
 
 .card-4 {
-    background: url('https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z3JhcGhpYyUyMGRlc2lnbnxlbnwwfHwwfHx8MA%3D%3D') center/cover no-repeat;
+    background: url('https://habrastorage.org/r/w1560/getpro/habr/upload_files/a4a/b96/ce0/a4ab96ce01f05eed3a65949d09e2a752.jpg') center/cover no-repeat;
 }
 
 .card-5 {
@@ -520,7 +558,8 @@ footer {
     font-family: var(--font-heading);
     font-size: var(--text-h2);
 }
-.social-icon{
+
+.social-icon {
     display: flex;
     justify-content: center;
     gap: var(--space-sm);
@@ -546,25 +585,30 @@ footer .social-icon a i {
 footer .social-icon a:hover i {
     transform: scale(1.2);
 }
+
 footer .Footer-txt {
     margin-bottom: var(--space-sm);
 }
+
 footer .Footer-txt h4 {
     font-family: var(--font-heading);
     font-size: var(--text-h3);
     margin: 0;
     color: var(--text-primary);
 }
+
 footer p {
     font-family: var(--font-body);
     font-size: var(--text-sm);
     color: var(--text-secondary);
     margin: 0;
 }
+
 footer p a {
     color: var(--primary);
     text-decoration: none;
 }
+
 footer p a:hover {
     text-decoration: underline;
 }
@@ -621,18 +665,39 @@ footer p a:hover {
         font-size: var(--text-h1);
     }
 
-    .wrapper, .Dynamic-txt li, .home-content .static-txt {
+    .wrapper,
+    .Dynamic-txt li,
+    .home-content .static-txt {
         font-size: var(--text-h2);
         height: 40px;
         line-height: 40px;
     }
 
     @keyframes text-slide {
-        0%, 20% { top: 0; }
-        25%, 45% { top: -40px; }
-        50%, 70% { top: -80px; }
-        75%, 95% { top: -120px; }
-        100% { top: -160px; }
+
+        0%,
+        20% {
+            top: 0;
+        }
+
+        25%,
+        45% {
+            top: -40px;
+        }
+
+        50%,
+        70% {
+            top: -80px;
+        }
+
+        75%,
+        95% {
+            top: -120px;
+        }
+
+        100% {
+            top: -160px;
+        }
     }
 
     .about-section {
@@ -714,7 +779,7 @@ footer p a:hover {
     padding: var(--space-md) var(--space-sm);
     text-align: center;
     border: 1px solid var(--border);
-    box-shadow: var(--shadow-card), 0 0 25px rgba(0,255,255,0.15);
+    box-shadow: var(--shadow-card), 0 0 25px rgba(0, 255, 255, 0.15);
     transition: 0.4s ease;
 }
 
@@ -745,11 +810,11 @@ footer p a:hover {
 /* Hover Effect */
 .skills .profile-card:hover {
     transform: translateY(-10px);
-    box-shadow: var(--shadow-card), 0 0 40px rgba(0,255,255,0.5);
+    box-shadow: var(--shadow-card), 0 0 40px rgba(0, 255, 255, 0.5);
 }
 
 /* Responsive */
-@media(max-width:768px){
+@media(max-width:768px) {
     .skills {
         padding: var(--space-md) 5%;
     }
@@ -761,13 +826,13 @@ footer p a:hover {
 }
 
 /* Skills Tree */
-.skills{
+.skills {
     min-height: 100vh;
     background: var(--bg-dark);
     padding: var(--space-xl) 10%;
 }
 
-.skills-title{
+.skills-title {
     font-family: var(--font-heading);
     text-align: center;
     font-size: var(--text-h1);
@@ -775,17 +840,17 @@ footer p a:hover {
     margin-bottom: var(--space-lg);
 }
 
-.skills-title span{
+.skills-title span {
     color: var(--primary);
 }
 
-.skills-tree{
+.skills-tree {
     position: relative;
     text-align: center;
 }
 
 /* Center Box */
-.skill-main{
+.skill-main {
     width: 260px;
     margin: auto;
     padding: var(--space-sm);
@@ -800,14 +865,14 @@ footer p a:hover {
 }
 
 /* Connecting area */
-.branches{
+.branches {
     display: flex;
     justify-content: space-around;
     margin-top: var(--space-lg);
     position: relative;
 }
 
-.branches::before{
+.branches::before {
     content: "";
     position: absolute;
     top: -40px;
@@ -818,7 +883,7 @@ footer p a:hover {
 }
 
 /* Skill Groups */
-.skill-group{
+.skill-group {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-sm);
@@ -826,7 +891,7 @@ footer p a:hover {
     justify-content: center;
 }
 
-.skill-tag{
+.skill-tag {
     padding: var(--space-xs) var(--space-md);
     border-radius: var(--radius-sm);
     background: var(--bg-surface);
@@ -838,7 +903,7 @@ footer p a:hover {
     transition: .3s;
 }
 
-.skill-tag:hover{
+.skill-tag:hover {
     transform: translateY(-5px);
     border-color: var(--primary);
     color: var(--primary);
@@ -846,7 +911,7 @@ footer p a:hover {
 }
 
 /* Bottom Skills */
-.bottom-skills{
+.bottom-skills {
     margin-top: var(--space-lg);
     display: flex;
     justify-content: center;
@@ -854,18 +919,18 @@ footer p a:hover {
     gap: var(--space-md);
 }
 
-@media(max-width:768px){
-    .branches{
+@media(max-width:768px) {
+    .branches {
         flex-direction: column;
         gap: var(--space-md);
     }
 
-    .skill-group{
+    .skill-group {
         width: 100%;
     }
 }
 
-.project-link{
+.project-link {
     display: inline-block;
     margin-top: var(--space-sm);
     padding: var(--space-xs) var(--space-md);
@@ -878,9 +943,48 @@ footer p a:hover {
     transition: 0.3s;
 }
 
-.project-link:hover{
+.project-link:hover {
     background: var(--accent);
     color: var(--text-primary);
     transform: translateY(-3px);
     box-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+}
+/* Social Media */
+
+.social-icon{
+
+    display:flex;
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-top:25px;
+
+}
+
+
+.social-icon a{
+
+    color:var(--secondary);
+
+    font-size:30px;
+
+    text-decoration:none;
+
+    transition:0.3s;
+
+}
+
+
+.social-icon a:hover{
+
+    color:var(--primary);
+
+    transform:translateY(-5px);
+
+    text-shadow:var(--glow);
+
 }
