@@ -45,6 +45,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
 }
 
 body {
@@ -102,11 +103,16 @@ section {
     color: var(--primary);
 }
 
+.menu-toggle {
+    display: none;
+}
+
 .menu-icon {
     display: none;
     font-size: 30px;
     color: white;
     cursor: pointer;
+    user-select: none;
 }
 
 .home {
@@ -303,6 +309,41 @@ section {
 
 .about-text p {
     margin-bottom: 1.2rem;
+}
+
+/* Read More / Read Less Toggle */
+.read-more-toggle {
+    display: none;
+}
+
+.about-more {
+    display: none;
+}
+
+.read-more-btn {
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+}
+
+.read-more-btn .read-less-txt {
+    display: none;
+}
+
+.read-more-btn .read-more-txt {
+    display: inline;
+}
+
+#read-more-toggle:checked ~ .about-more {
+    display: block;
+}
+
+#read-more-toggle:checked ~ .read-more-btn .read-more-txt {
+    display: none;
+}
+
+#read-more-toggle:checked ~ .read-more-btn .read-less-txt {
+    display: inline;
 }
 
 .main-txt {
@@ -635,8 +676,13 @@ footer p {
         border-bottom: 1px solid var(--border);
     }
 
-    .header .navbar.active {
+    .header .navbar.active,
+    #menu-toggle:checked ~ .navbar {
         display: flex;
+    }
+
+    #menu-toggle:checked ~ .menu-icon i::before {
+        content: "\f00d";
     }
 
     .header .navbar a {
