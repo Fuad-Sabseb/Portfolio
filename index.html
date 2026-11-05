@@ -12,19 +12,20 @@
 
 <body>
     <header class="header">
-        <a href="index.html" class="logo">Fuad</a>
-        <nav class="navbar">
-            <a href="index.html" class="active">Home</a>
-            <a href="about.html">About</a>
-            <a href="project.html">Project</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-        <div class="menu-icon">
+        <a href="#home" class="logo">Fuad</a>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">
             <i class="fa fa-bars"></i>
-        </div>
+        </label>
+        <nav class="navbar">
+            <a href="#home" class="active" onclick="document.getElementById('menu-toggle').checked=false;">Home</a>
+            <a href="#about" onclick="document.getElementById('menu-toggle').checked=false;">About</a>
+            <a href="#project" onclick="document.getElementById('menu-toggle').checked=false;">Project</a>
+            <a href="#contact" onclick="document.getElementById('menu-toggle').checked=false;">Contact</a>
+        </nav>
     </header>
 
-    <section class="home">
+    <section class="home" id="home">
         <div class="home-content">
             <h2 class="greeting">Hello, i'm</h2>
             <h1 class="main-name">Fuad</h1>
@@ -61,15 +62,179 @@
             </div>
 
             <div class="home-btn">
-                <a href="contact.html" class="btn">Hire Me</a>
-                <a href="project.html" class="btn">My Work</a>
+                <a href="#contact" class="btn">Hire Me</a>
+                <a href="#project" class="btn">My Work</a>
             </div>
         </div>
 
         <div class="home-img">
-            <img src="images/046A0642.jpg" alt="Fuad">
+            <img src="images/F8342546-B4BC-482D-808A-E4C2773B402B_1_105_c.jpeg" alt="Fuad">
         </div>
     </section>
+
+
+    <section class="about" id="about">
+        <div class="about-section">
+            <div class="profile-photo">
+                <img src="images/F8342546-B4BC-482D-808A-E4C2773B402B_1_105_c.jpeg" alt="Fuad">
+            </div>
+            <div class="about-text">
+                <div class="main-txt">
+                    <h2>About <span>Me</span></h2>
+                </div>
+                <p>
+                    Hello! I'm Fuad Sabseb, a Software Engineering student passionate about
+                    building innovative solutions through technology. My interests span software
+                    development, artificial intelligence, data science, and intelligent systems.
+                    I enjoy transforming ideas into practical applications that solve real-world
+                    problems and create meaningful impact.
+                </p>
+
+                <input type="checkbox" id="read-more-toggle" class="read-more-toggle">
+
+                <div class="about-more">
+                    <p>
+                        As a continuous learner, I actively explore modern technologies, programming
+                        languages, and development frameworks to strengthen my technical expertise.
+                        I am particularly interested in the intersection of AI, machine learning,
+                        and software engineering, where intelligent systems can improve efficiency,
+                        decision-making, and user experiences.
+                    </p>
+
+                    <p>
+                        Beyond coding, I value problem-solving, teamwork, and continuous improvement.
+                        Whether working on academic projects, personal applications, or collaborative
+                        development efforts, I strive to write clean, efficient, and scalable solutions.
+                    </p>
+
+                    <p>
+                        My goal is to contribute to innovative technology projects while growing as
+                        a software engineer and AI practitioner, creating solutions that make a
+                        positive difference in people's lives.
+                    </p>
+                </div>
+
+                <label for="read-more-toggle" class="btn read-more-btn">
+                    <span class="read-more-txt">Read More</span>
+                    <span class="read-less-txt">Read Less</span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="skills" id="skills">
+        <h2 class="skills-title">
+            MY <span>SKILLS</span>
+        </h2>
+
+        <div class="skills-tree">
+            <div class="skill-main">
+                MY SKILLS
+            </div>
+
+            <div class="branches">
+                <div class="skill-group left">
+                    <div class="skill-tag">HTML</div>
+                    <div class="skill-tag">CSS</div>
+                    <div class="skill-tag">JAVASCRIPT</div>
+                    <div class="skill-tag">REACT</div>
+                    <div class="skill-tag">NEXT JS</div>
+                    <div class="skill-tag">TAILWIND CSS</div>
+                </div>
+
+                <div class="skill-group right">
+                    <div class="skill-tag">NODE</div>
+                    <div class="skill-tag">EXPRESS</div>
+                    <div class="skill-tag">REST API</div>
+                    <div class="skill-tag">SQL</div>
+                    <div class="skill-tag">JWT/OAUTH</div>
+                </div>
+            </div>
+
+            <div class="bottom-skills">
+                <div class="skill-tag">PYTHON</div>
+                <div class="skill-tag">C++</div>
+                <div class="skill-tag">GIT</div>
+                <div class="skill-tag">GITHUB</div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="project" id="project">
+        <div class="main-txt">
+            <h2>Latest <span>Projects</span></h2>
+        </div>
+
+        <div class="container-1">
+            <div class="profile card-1">
+                <div class="contents">
+                    <h2>Shanan Gibe Student Union</h2>
+                    <p>
+                        A full-stack web application developed to digitalize and centralize activities and governance for the Shanan Gibe Student Union. Features task management, learning-material sharing, exams archive, alumni info, leadership hierarchy, and gallery with OWASP security practices.</p>
+                    <a href="https://github.com/Fuad-Sabseb/E-commerse.git" target="_blank" rel="noopener noreferrer" class="project-link">
+                        View on GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="profile card-2">
+                <div class="contents">
+                    <h2>Student Management System</h2>
+                    <p>
+                       A secure academic management system designed to streamline student registration, grade tracking, and administrative operations. Implements advanced security controls including role-based access control, encryption, session tokens, and sanitized inputs. </p>
+                    <a href="https://github.com/Fuad-Sabseb/Bot.git" target="_blank" rel="noopener noreferrer" class="project-link">
+                        View on GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="profile card-3">
+                <div class="contents">
+                    <h2>Telegram Mini App</h2>
+                    <p>
+                        Interactive Telegram Mini App integrated directly into the Telegram messenger ecosystem. Features responsive UI, user authentication via Telegram initData verification, automated bot webhooks, and cloud database persistence. </p>
+                    <a href="https://github.com/Fuad-Sabseb/spec-backend-journey.git" target="_blank" rel="noopener noreferrer" class="project-link">
+                        View on GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="profile card-4">
+                <div class="contents">
+                    <h2>Coffee Supply Chain Management</h2>
+                    <p>
+                        End-to-end digital logistics and inventory management solution built for the coffee industry. Enables transparent batch origin tracking from local farmers through processing facilities, warehouse storage, quality inspection, and international export.  </p>
+                    <a href="https://github.com/Fuad-Sabseb/mini-app.git" target="_blank" rel="noopener noreferrer" class="project-link">
+                        View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="contact" id="contact">
+        <div class="main-txt">
+            <h2>Contact <span>Me</span></h2>
+        </div>
+
+        <div class="contact-container">
+            <form action="mailto:fuadsabseb2@gmail.com" method="post" enctype="text/plain">
+                <div class="info">
+                    <input type="text" name="firstName" placeholder="First Name" required>
+                    <input type="text" name="lastName" placeholder="Last Name" required>
+                </div>
+                <div class="info">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <textarea name="message" placeholder="Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
 
     <footer>
         <div class="Footer-txt">
@@ -98,8 +263,6 @@
             Fuad | © 2026 All rights reserved.
         </p>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 
 </html>
