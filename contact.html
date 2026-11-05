@@ -3,27 +3,26 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Contact</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Fuad</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <header class="header">
-    <a href="index.html" class="logo">Fuad</a>
-    <nav class="navbar">
-        <a href="index.html" class="active">Home</a>
-        <a href="about.html">About</a>
-        <a href="project.html">Project</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-    <div class="menu-icon">
-        <i class="fa fa-bars"></i>
-    </div>
-</header>
+        <a href="index.html" class="logo">Fuad</a>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="project.html">Project</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+        <div class="menu-icon">
+            <i class="fa fa-bars"></i>
+        </div>
+    </header>
 
     <section class="contact">
         <div class="main-txt">
@@ -31,33 +30,35 @@
         </div>
 
         <div class="contact-container">
-            <form>
+            <form action="mailto:fuadsabseb2@gmail.com" method="post" enctype="text/plain">
                 <div class="info">
-                    <input type="text" placeholder="First Name">
-                    <input type="text" placeholder="Last Name">
+                    <input type="text" name="firstName" placeholder="First Name" required>
+                    <input type="text" name="lastName" placeholder="Last Name" required>
                 </div>
                 <div class="info">
-                    <input type="email" placeholder="Email">
+                    <input type="email" name="email" placeholder="Email" required>
                 </div>
-                <textarea placeholder="Message"></textarea>
+                <textarea name="message" placeholder="Message" required></textarea>
                 <button type="submit">Send Message</button>
             </form>
         </div>
     </section>
+
     <footer>
         <div class="Footer-txt">
-            <h4>Fuad |Fullstack Developer</h4>
+            <h4>Fuad | Fullstack Developer</h4>
         </div>
 
         <div class="social-icon">
-            <a href="https://www.facebook.com/fahii17" title="Facebook">
-                <i class="fa fa-facebook-square"></i>
+            <a href="https://github.com/Fuad-Sabseb" title="GitHub">
+                <i class="fa fa-github"></i>
             </a>
-
+            <a href="https://t.me/Fuadsabseb" title="Telegram">
+                <i class="fa fa-telegram"></i>
+            </a>
             <a href="https://twitter.com/fahii17" title="Twitter">
                 <i class="fa fa-twitter-square"></i>
             </a>
-
             <a href="https://www.instagram.com/fa_hi17" title="Instagram">
                 <i class="fa fa-instagram"></i>
             </a>
@@ -70,6 +71,7 @@
             Fuad | © 2026 All rights reserved.
         </p>
     </footer>
+
 </body>
 
 </html>
